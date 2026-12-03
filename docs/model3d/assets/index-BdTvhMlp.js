@@ -5872,7 +5872,8 @@ void main() {
                     float major = gridLine(vGridPosition, uGridSize * 5.0, 1.25);
                     float xAxis = 1.0 - min(abs(vGridPosition.y) / (fwidth(vGridPosition.y) * 1.5), 1.0);
                     float zAxis = 1.0 - min(abs(vGridPosition.x) / (fwidth(vGridPosition.x) * 1.5), 1.0);
-                    float radiusFade = 1.0 - smoothstep(uFadeRadius * 2.0, uFadeRadius * 3.0, distance(vWorldPosition, uFadeCenter));
+                    // Keep the original 2R fade start and extend only the outer edge to 4R for a gentler transition.
+                    float radiusFade = 1.0 - smoothstep(uFadeRadius * 2.0, uFadeRadius * 4.0, distance(vWorldPosition, uFadeCenter));
                     // Major lines remain subtle so axis colors and model geometry stay visually dominant.
                     float alpha = max(minor * 0.42, major * 0.32) * radiusFade;
                     vec3 color = mix(uMinorColor, uMajorColor, major);
