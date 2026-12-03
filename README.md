@@ -12,10 +12,16 @@
 
 ```bash
 yarn build <page>
+
+# 先提交 lab 源码
+git add -A
+git commit -m "更新页面"
+
+# 同步产物，并 push lab 与 lab-public
 yarn publish-site
 ```
 
-`publish-site` 会完整替换本仓库的 `dist/`、同步 `CNAME` 并自动创建提交，但不会 push。检查提交后，在本仓库执行 `git push`。
+`publish-site` 会完整替换本仓库的 `dist/`、同步 `CNAME`、自动创建产物提交，然后 push `lab` 与本仓库。如果 `lab` 有未提交源码，发布会中止。
 
 本仓库只接收可公开的静态产物。不要在 `dist/`、`CNAME`、提交信息或其他公开文件中写入敏感数据，也不要同步 `lab` 源码。
 
@@ -23,4 +29,4 @@ yarn publish-site
 
 ## Changelog
 
-- 2026-12-03：从 `lab/docs/` 迁入初始静态产物，建立 `dist/` 发布结构和 GitHub Pages Actions 工作流。
+- 2026-12-03：从 `lab/docs/` 迁入初始静态产物，建立 `dist/` 发布结构、GitHub Pages Actions 工作流和双仓库推送流程。
